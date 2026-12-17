@@ -1,17 +1,17 @@
-# 운영 제어 모듈
+# ARGOS · argos-controller · 운영 제어 모듈
 
 거래 모드, 주문 허가, 장애별 잠금과 복구 승인을 한 계좌에서 모의 재생한다. Python 표준 라이브러리만 사용한다. 단독 사용에는 다른 저장소나 인증 정보가 필요 없다.
 
 ## 단독 실행
 
-이 저장소 루트에서 실행한다. 상위 앱과 함께 받았다면 `modules/controller`가 이 저장소 루트다.
+이 저장소 루트에서 실행한다. 상위 앱과 함께 받았다면 `modules/argos-controller`가 이 저장소 루트다.
 
 ```powershell
 python -B run.py
 python -B -m unittest discover -v
 ```
 
-`run.py`는 입력을 기다리지 않는다. 모의 시작 → 복합 장애 → 순차 대조 → 운영자 재개 승인 → 종료까지 JSON 하나를 출력한다. `result.steps`의 `paper_allowed`는 새로 검토하는 명령의 모드·감시 검사 결과다. 상위 앱은 `from modules.controller.run import demo`로 같은 결과를 얻는다. 매번 지역 객체로 재생하며 실행 중인 앱의 허가를 바꾸지 않는다.
+`run.py`는 입력을 기다리지 않는다. 모의 시작 → 복합 장애 → 순차 대조 → 운영자 재개 승인 → 종료까지 JSON 하나를 출력한다. `result.steps`의 `paper_allowed`는 새로 검토하는 명령의 모드·감시 검사 결과다. 상위 앱은 `from argos_modules import load; load('controller.run').demo()`로 같은 결과를 얻는다. 매번 지역 객체로 재생하며 실행 중인 앱의 허가를 바꾸지 않는다.
 
 ## 모드
 

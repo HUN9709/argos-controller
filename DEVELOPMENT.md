@@ -1,5 +1,7 @@
 # 운영 제어 개발 지침
 
+감시기의 허가를 갱신하는 주체는 로컬 매매 엔진이다. 계좌 확인이 성공한 엔진 반복에서 `heartbeat()`를 호출한다. 브라우저 상태 조회와 트레이 창 표시는 허가 만료 기준에 영향을 주지 않는다. 중지·종료·계좌 불일치 시 대기 중인 모의 주문을 폐기한다.
+
 ## 책임과 경계
 
 이 저장소는 사용자 모드, 감시 허가, 사건별 잠금, 복구 승인과 재시도 제안을 관리한다. 종목 선정, 매매 판단, 한도 계산, 주문 예약·송신, 실제 잔고 대조는 각 담당 모듈에 맡긴다. 제어 모듈은 증권사 키나 외부 진단 도구를 호출할 권한을 갖지 않는다.
@@ -30,7 +32,7 @@
 이 저장소 루트에서 `python -B run.py`와 `python -B -m unittest discover -v`를 실행한다. [시나리오](SCENARIOS.md)에 새 전이와 실패 사례를 추가한다. 상위 앱과 결합한 경우 상위 루트에서도 다음 호출로 독립 실행과 같은 결과를 확인한다.
 
 ```powershell
-python -B -c "from modules.controller.run import demo; print(demo()['result']['final_mode']['mode'])"
+python -B -c "from argos_modules import load; print(load('controller.run').demo()['result']['final_mode']['mode'])"
 ```
 
 정상 종료 시 `off`가 출력된다.
