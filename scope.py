@@ -11,6 +11,8 @@ _OPERATIONS = {
     "paper": ("read", "command"),
     "gateway": ("read", "simulate"),
     "feed": ("read", "collect"),
+    "observation": ("read", "observe"),
+    "memory": ("read", "research"),
     "research": ("read", "experiment", "draft"),
     "diagnostic": ("read",),
 }

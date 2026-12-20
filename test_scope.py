@@ -16,10 +16,12 @@ class PermissionTests(unittest.TestCase):
 
     def test_permissions_are_exact_and_unspecified_operations_are_closed(self):
         for purpose, operations in (("paper", {"read", "command"}), ("diagnostic", {"read"}),
-                                    ("research", {"read", "draft", "experiment"})):
+                                    ("research", {"read", "draft", "experiment"}),
+                                    ("memory", {"read", "research"}),
+                                    ("observation", {"read", "observe"})):
             context = replace(self.paper, purpose=purpose)
             for action in ("read", "command", "experiment", "draft", "order", "approve", "send",
-                           "live", "override_limit", "set_soi", None, True):
+                           "live", "override_limit", "set_soi", "observe", "research", None, True):
                 self.assertEqual(context.permits(action), action in operations)
             for environment in ("live", "broker-paper"):
                 stub = replace(context, environment=environment)
@@ -28,7 +30,7 @@ class PermissionTests(unittest.TestCase):
             self.paper.environment = "live"
 
     def test_derived_storage_and_session_boundaries(self):
-        # There is no chat store yet. Exercise exactly the production keys against a mock store.
+        # Exercise the production namespace boundaries against a mock store.
         areas = ("raw", "search", "summary", "queue", "cache", "external_session")
         context = replace(self.research, experiment="one", conversation="first")
         entries = {context.namespace(area):area for area in areas}
